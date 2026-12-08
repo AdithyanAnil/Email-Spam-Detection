@@ -18,7 +18,7 @@ stemmer = PorterStemmer()
 
 
 def preprocess(text: str) -> str:
-    """Normalize text, remove English stopwords, and apply Porter stemming."""
+
     if not isinstance(text, str):
         text = "" if text is None else str(text)
     text = text.lower()
