@@ -1,34 +1,12 @@
 
 import streamlit as st
 import pickle
-import re
-import nltk
 import json
 
-from nltk.corpus import stopwords
-from nltk.stem import PorterStemmer
-
-nltk.download("stopwords", quiet=True)
+from preprocessing import preprocess
 
 with open("spam_model.pkl", "rb") as f:
     model = pickle.load(f)
-
-stop_words = set(stopwords.words("english"))
-stemmer = PorterStemmer()
-
-def preprocess(text):
-    text = text.lower()
-    text = re.sub(r"[^a-z\s]", "", text)
-
-    words = text.split()
-
-    words = [
-        stemmer.stem(word)
-        for word in words
-        if word not in stop_words
-    ]
-
-    return " ".join(words)
 
 st.set_page_config(
     page_title="Email Spam Detector",
